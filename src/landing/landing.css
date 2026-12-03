@@ -692,3 +692,5 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 @media (max-width:760px){.logos{--gap:44px;animation:ticker 32s linear infinite}}
 @media (prefers-reduced-motion:reduce){.logos{animation:none;flex-wrap:wrap;justify-content:center;width:auto;max-width:1200px;margin:0 auto;padding:0 20px;gap:28px var(--gap)}.logos-dup{display:none}}
 .lp .fact{display:block}
+/* selected chips are tinted in ember, so white stays for the CTAs alone */
+.lp .chip.on,.lp .toggle button.on{background:rgb(245 115 0 / .16);color:#fff;box-shadow:inset 0 0 0 1px var(--ember-200)}
