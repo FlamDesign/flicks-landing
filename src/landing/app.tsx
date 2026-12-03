@@ -39,7 +39,7 @@ function Hero() {
         <h1 className="disp">Video your audience can <em>switch.</em></h1>
         <p className="sub">Flicks are interactive videos. One tap switches the product, the person or the scene, instantly, while the video keeps playing.</p>
         <div className="cta"><Cta>Start creating</Cta><Cta kind="glass">Try a Flick</Cta></div>
-        <p className="fine">Start with 1,000 free credits, worth $100.</p>
+        <p className="fine">Start with 100 free credits.</p>
       </div>
       <div className="hero-foot">
         <HeroFlick set={SETS.car} className="dk" />
@@ -288,12 +288,12 @@ function Credits() {
       <div className="wrap">
         <div className="price">
           <div className="price-main">
-            <h2 className="disp">Your first 1,000 credits <em>are free.</em></h2>
-            <p>Every new account gets 1,000 free credits, worth $100. Credits are used when videos are made.</p>
+            <h2 className="disp">Your first 100 credits <em>are free.</em></h2>
+            <p>Every new account gets 100 free credits. Credits are used when videos are made.</p>
             <Cta>Start creating</Cta>
           </div>
           <div className="price-side">
-            <dl><div><dt>1,000</dt><dd>free credits</dd></div><div><dt>$100</dt><dd>of video</dd></div></dl>
+            <dl><div><dt>100</dt><dd>free credits on every new account</dd></div></dl>
             <p className="ent">Making Flicks at volume or across many brands? <a href="#contact">Talk to us</a> about enterprise and bulk plans.</p>
           </div>
         </div>
@@ -327,7 +327,7 @@ function Close() {
     <div className="outro">
       <section className="end">
         <h2 className="disp">Make your <em>first Flick.</em></h2>
-        <p className="fine">Start with 1,000 free credits, worth $100.</p>
+        <p className="fine">Start with 100 free credits.</p>
         <Cta>Start creating</Cta>
       </section>
       <footer className="foot">

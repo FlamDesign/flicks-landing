@@ -116,18 +116,18 @@ function Editor({ v }: { v: number }) {
 }
 
 const CONCEPTS = [
-  { t: "One curb, four colorways", d: "A runner's foot lands on a wet curb at dusk. Same stride, same splash; the shoe changes on every tap.", i: 0, pos: "50% 60%" },
-  { t: "Lace up", d: "Hands pull the laces tight on a stoop, then the first step off it. Close, warm and quiet.", i: 2, pos: "50% 75%" },
-  { t: "Night loop", d: "Neon in the puddles, one lap of the block, the shoe lit from the storefronts.", i: 1, pos: "50% 45%" },
+  { t: "One curb, four colorways", d: "A runner's foot lands on a wet curb at dusk. Same stride, same splash; the shoe changes on every tap.", src: "/img/sneaker1.jpg", pos: "50% 62%" },
+  { t: "Lace up", d: "Hands pull the laces tight on a stoop, then the first step off it. Close, warm and quiet.", src: "/img/concept-lace.jpg", pos: "50% 50%" },
+  { t: "Night loop", d: "Neon in the puddles, one lap of the block, the shoe lit from the storefronts.", src: "/img/concept-night.jpg", pos: "50% 50%" },
 ]
 
 const CREATE: Beat[] = [
   { ms: 900, scr: "new", at: [0, 0, 1280, 800], m: [200, 70, 880, 420] },
   { ms: 800, scr: "new", at: [170, 70, 940, 380], m: [215, 200, 850, 210], type: true },
   { ms: 900, scr: "new", at: [170, 70, 940, 380], m: [215, 200, 850, 210], cur: [990, 355], click: true },
-  { ms: 1500, scr: "plan", at: [0, 0, 1280, 800], m: [265, 150, 750, 520] },
-  { ms: 1100, scr: "plan", at: [250, 120, 780, 488], m: [270, 160, 480, 410], cur: [403, 400] },
-  { ms: 1300, scr: "plan", at: [250, 120, 780, 488], m: [270, 160, 480, 410], cur: [403, 400], click: true },
+  { ms: 1500, scr: "plan", at: [0, 0, 1280, 800], m: [240, 100, 800, 560] },
+  { ms: 1100, scr: "plan", at: [220, 105, 864, 540], m: [250, 150, 520, 460], cur: [387, 372] },
+  { ms: 1300, scr: "plan", at: [220, 105, 864, 540], m: [250, 150, 520, 460], cur: [387, 372], click: true },
   { ms: 1500, scr: "ed", at: [0, 0, 1280, 800], m: [300, 52, 420, 660] },
   { ms: 900, scr: "ed", at: [130, 200, 960, 600], m: [300, 330, 420, 470], cur: [431, 734], click: true },
   { ms: 900, scr: "ed", at: [130, 200, 960, 600], m: [300, 330, 420, 470], cur: [507, 734], click: true },
@@ -158,7 +158,7 @@ export function CreateDemo({ live }: { live: boolean }) {
           <div className="x-cons">
             {CONCEPTS.map((c, k) => (
               <span key={c.t} className={k === 0 ? "pick" : ""}>
-                <span className="x-pic"><img src={shoe(c.i)} alt="" style={{ objectPosition: c.pos }} /><i>{k + 1}</i></span>
+                <span className="x-pic"><img src={c.src} alt="" style={{ objectPosition: c.pos }} /><i>{k + 1}</i></span>
                 <b>{c.t}</b><small>{c.d}</small>
               </span>
             ))}
@@ -175,8 +175,6 @@ const PUBLISH: Beat[] = [
   { ms: 1000, scr: "ed", at: [0, 0, 1280, 800], m: [640, 0, 640, 420] },
   { ms: 1200, scr: "ed", at: [620, 0, 660, 412], m: [840, 0, 440, 300], cur: [1222, 28], click: true },
   { ms: 1500, scr: "page", at: [0, 0, 1280, 800], m: [28, 130, 720, 660] },
-  { ms: 900, scr: "page", at: [740, 122, 540, 337], m: [766, 130, 496, 180], cur: [1212, 214] },
-  { ms: 1300, scr: "page", at: [740, 122, 540, 337], m: [766, 130, 496, 180], cur: [1212, 214], click: true },
   { ms: 900, scr: "page", at: [740, 290, 540, 337], m: [766, 306, 496, 244], cur: [1014, 486] },
   { ms: 1200, scr: "page", at: [740, 290, 540, 337], m: [766, 306, 496, 244], cur: [1014, 486], click: true },
   { ms: 1700, scr: "dsp", at: [0, 0, 1280, 800], m: [230, 200, 620, 400] },
@@ -202,7 +200,6 @@ export function PublishDemo({ live }: { live: boolean }) {
           <h4>Link</h4>
           <div className="x-url">flamapp.ai/f/kestrel-fall-drop-x7qd<Copy /></div>
           <small>Anyone with the link can play it and switch.</small>
-          <em className="x-done">Link copied</em>
         </div>
         <div className="x-box x-ads">
           <h4>Serve in ads <span className="x-pill">The Trade Desk · VAST 4.2</span></h4>

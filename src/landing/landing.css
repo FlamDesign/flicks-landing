@@ -915,3 +915,10 @@ linear-gradient(180deg,var(--bg) 0,#1a0b05 26%,#1a0b05 100%)}
 
 /* Hero: the line above the numbers runs edge to edge */
 @media (min-width:761px){.lp .nums{border-top:0;position:relative}.lp .nums::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:oklch(1 0 0 / .24)}}
+
+/* Credits: one number now */
+.lp .price dl{grid-template-columns:1fr}
+
+/* Closing: the grain fades in from the top so there is no edge against the fold above */
+.outro::after{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%)}
+.lp .outro{background:radial-gradient(120% 86% at 50% 120%,var(--ember) 0%,var(--ember-400) 15%,var(--ember-600) 42%,#4a1c06 70%,rgb(26 11 5 / 0) 100%),linear-gradient(180deg,var(--bg) 0,#1a0b05 42%,#1a0b05 100%)}
