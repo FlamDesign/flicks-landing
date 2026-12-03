@@ -912,3 +912,6 @@ linear-gradient(180deg,var(--bg) 0,#1a0b05 26%,#1a0b05 100%)}
 .lp .outro .end,.lp .outro .foot{background:none}
 .lp .outro .foot{color:#fff}
 .lp .outro .foot-bot{color:rgb(255 255 255 / .9);border-top-color:rgb(255 255 255 / .28)}
+
+/* Hero: the line above the numbers runs edge to edge */
+@media (min-width:761px){.lp .nums{border-top:0;position:relative}.lp .nums::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);background:oklch(1 0 0 / .24)}}
