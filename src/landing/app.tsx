@@ -71,8 +71,8 @@ function What() {
             <p className="cap">{ind.caption}</p>
           </div>
           <div className="facts">
-            {FACTS.map(([h, p], n) => (
-              <div className="fact" key={h}><span className="ix">0{n + 1}</span><div><h3>{h}</h3><p>{p}</p></div></div>
+            {FACTS.map(([h, p]) => (
+              <div className="fact" key={h}><h3>{h}</h3><p>{p}</p></div>
             ))}
             <Cta>Make one like this</Cta>
           </div>

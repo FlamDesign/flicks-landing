@@ -680,3 +680,15 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .cmp .side{min-height:700px}
 .side>.feed,.side>.browser{margin-block:auto}
 }
+
+/* logo band: one line, moving */
+.band{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.band-h{-webkit-mask-image:none}
+.logos{--gap:68px;flex-wrap:nowrap;justify-content:flex-start;gap:var(--gap);padding:0;margin:0;width:max-content;max-width:none;animation:ticker 44s linear infinite}
+.logos-dup{display:flex;align-items:center;gap:var(--gap)}
+.logos img{flex:none}
+.band:hover .logos{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(calc(-50% - var(--gap) / 2))}}
+@media (max-width:760px){.logos{--gap:44px;animation:ticker 32s linear infinite}}
+@media (prefers-reduced-motion:reduce){.logos{animation:none;flex-wrap:wrap;justify-content:center;width:auto;max-width:1200px;margin:0 auto;padding:0 20px;gap:28px var(--gap)}.logos-dup{display:none}}
+.lp .fact{display:block}
