@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { BRAND_LOGOS, FACTS, FAQ, GROUPS, INDUSTRIES, NUMBERS, SETS, TOPICS, img, type FlickSet, type Placement } from "./data"
-import { Layers, Thumbs, useFlick } from "./flick"
+import { AdFlick, Layers, Thumbs, useFlick } from "./flick"
 
 // Buttons are not linked yet: they will go to the app's sign-up page.
 const Cta = ({ children, kind = "white", small }: { children: ReactNode; kind?: "white" | "glass"; small?: boolean }) => (
@@ -54,7 +54,6 @@ function Hero() {
 function What() {
   const [i, setI] = useState(1)
   const ind = INDUSTRIES[i]
-  const f = useFlick(ind.set)
   return (
     <section className="sec glow-l">
       <div className="wrap">
@@ -67,12 +66,8 @@ function What() {
         </div>
         <div className="what">
           <div className="flick">
-            <button type="button" className="frame" style={{ aspectRatio: ind.frame }} onClick={f.next} aria-label="Switch to the next version">
-              <Layers set={ind.set} index={f.index} />
-              <span className="cue">Tap to switch</span>
-              <span className="vname">{ind.set.names[f.index]}</span>
-            </button>
-            <Thumbs set={ind.set} index={f.index} pick={f.pick} className="thumbs" />
+            {/* One frame for every industry, so the page does not move when the industry changes. */}
+            <AdFlick key={ind.label} set={ind.set} ratio="4/5" ad={{ ...ind.ad, hint: true }} className="feature" />
             <p className="cap">{ind.caption}</p>
           </div>
           <div className="facts">
@@ -90,7 +85,8 @@ function What() {
 function LogoBand() {
   const row = BRAND_LOGOS.map(([file, name, cls]) => <img key={name} className={cls} src={`/logos/${file}`} alt={name} loading="lazy" />)
   return (
-    <div className="band" aria-label="Brands and agencies working with Flam">
+    <div className="band">
+      <p className="band-h">Brands and agencies working with Flam</p>
       <div className="logos">{row}<div className="logos-dup" aria-hidden="true">{row}</div></div>
     </div>
   )
@@ -98,61 +94,57 @@ function LogoBand() {
 
 const Skel = ({ w }: { w: string }) => <i className="sk" style={{ width: w }} />
 
-function AdCopy({ p, flick }: { p: Placement; flick: boolean }) {
-  return <div className="adrow"><div><b>{p.headline}</b><small>{flick && p.frame !== "pdp" ? "Tap to switch" : p.sub}</small></div><span className="adbtn">{p.cta}</span></div>
-}
-
 /** One placement drawn inside a gray skeleton of where it runs, as it is today or as a Flick. */
 function Frame({ p, flick }: { p: Placement; flick: boolean }) {
-  const f = useFlick(p.set, flick)
-  const media = (ratio: string, over?: ReactNode) => (
-    <div className="fl" style={{ aspectRatio: ratio }} onClick={flick ? f.next : undefined}>
-      {flick ? <Layers set={p.set} index={f.index} /> : <img className="still" src={img(p.set, 0)} alt={`${p.set.shot}: ${p.set.names[0]}`} />}
-      {over}
-      {flick && <Thumbs set={p.set} index={f.index} pick={f.pick} className="mini" />}
-    </div>
-  )
-  const over = (
-    <div className="over"><small>{p.brand}</small><b>{p.headline}</b><span className="adbtn">{p.cta}</span></div>
-  )
+  const pdp = useFlick(p.set, flick && p.frame === "pdp")
+  const still = !flick
   const who = <div className="sk-row"><i className="sk-av" /><div><b className="br">{p.brand}</b><small>{p.frame === "post" ? "Original audio" : "Sponsored"}</small></div></div>
   const acts = <div className="sk-acts"><i /><i /><i /><Skel w="38%" /></div>
 
   if (p.frame === "feed") return (
     <div className="feed">
       {who}
-      {flick ? media("1/1") : <div className="catalog"><img src={img(p.set, 0)} alt={p.set.names[0]} /><img src={img(p.set, 1)} alt="" /></div>}
-      <AdCopy p={p} flick={flick} />
+      {flick
+        ? <AdFlick set={p.set} ratio="1/1" ad={{ brand: p.brand, switcher: "rail", named: true }} />
+        : <div className="catalog"><img src={img(p.set, 0)} alt={p.set.names[0]} /><img src={img(p.set, 1)} alt="" /></div>}
+      <div className="adrow"><div><b>{p.headline}</b><small>{p.sub}</small></div><span className="adbtn">{p.cta}</span></div>
       {!flick && <div className="dots"><i className="on" /><i /><i /><i /></div>}
       {acts}
     </div>
   )
-  if (p.frame === "story" || p.frame === "post") return (
+  if (p.frame === "story") return (
     <div className="feed tall">
       {who}
-      {media("9/14", p.frame === "story" ? over : <div className="over low"><b>{p.headline}</b></div>)}
+      <AdFlick set={p.set} ratio="9/14" still={still} ad={{ brand: p.brand, headline: p.headline, sub: p.sub, cta: p.cta, switcher: "pills" }} />
+      {acts}
+    </div>
+  )
+  if (p.frame === "post") return (
+    <div className="feed tall">
+      {who}
+      <AdFlick set={p.set} ratio="9/14" still={still} ad={{ headline: p.headline, cta: p.cta, switcher: "rail", named: true }} />
       {acts}
     </div>
   )
   if (p.frame === "banner") return (
     <div className="feed article">
       <Skel w="70%" /><Skel w="96%" /><Skel w="88%" />
-      <div className="slot"><span className="adtag">Ad</span>{media("300/250", over)}</div>
+      <div className="slot"><span className="adtag">Ad</span><AdFlick set={p.set} ratio="300/250" still={still} ad={{ brand: p.brand, headline: p.headline, cta: p.cta, switcher: "tiles" }} /></div>
       <Skel w="92%" /><Skel w="60%" />
     </div>
   )
   return (
     <div className={`browser fr-${p.frame}`}>
       <div className="bar"><i /><i /><i /><span>{p.brand.toLowerCase().replace(/[^a-z]+/g, "")}.com</span></div>
-      {p.frame === "hero" ? media("16/9", over) : (
+      {p.frame === "hero" ? <AdFlick set={p.set} ratio="16/9" still={still} ad={{ brand: p.brand, headline: p.headline, sub: p.sub, cta: p.cta, wide: true }} /> : (
         <div className="pdp-grid">
           <div>
-            {media("4/5")}
+            <AdFlick set={p.set} ratio="4/5" still={still} flick={pdp} ad={{ switcher: "swatches" }} />
             {!flick && <div className="gallery">{p.set.names.map((n, i) => <img key={n} src={img(p.set, i)} alt="" className={i === 0 ? "on" : ""} />)}</div>}
           </div>
           <div className="pdp-info">
             <small>{p.brand}</small><b>{p.headline}</b><span className="cost">{p.sub}</span>
-            <span className="shade">Shade: {flick ? p.set.names[f.index] : p.set.names[0]}</span>
+            <span className="shade">Shade: {flick ? p.set.names[pdp.index] : p.set.names[0]}</span>
             <Skel w="90%" /><Skel w="70%" />
             <span className="adbtn wide">{p.cta}</span>
           </div>
@@ -245,11 +237,7 @@ function Steps() {
           <div className="cell">
             <div className="step"><span className="ix">02</span><h3>Publish</h3><p>Add text, buttons and a call to action on the canvas. Export once and use it everywhere.</p></div>
             <div className="ui">
-              <div className="canvas" onClick={car.next}>
-                <Layers set={SETS.car} index={car.index} />
-                <div className="ov"><small>Solane Motors</small><b>Find your Solane</b><span>Build yours</span></div>
-                <Thumbs set={SETS.car} index={car.index} pick={car.pick} className="mini" />
-              </div>
+              <AdFlick set={SETS.car} ratio="16/9" flick={car} ad={{ brand: "Solane Motors", headline: "Find your Solane", sub: "The 2027 range is here", cta: "Build yours", wide: true }} />
               <div className="out"><span className="ic"><LinkIcon /></span><div><b>Link</b><code>flicks.flamapp.ai/f/find-your-solane</code></div><span className="cp">Copy</span></div>
               <div className="out"><span className="ic"><TagIcon /></span><div><b>Ad tag</b><code>{'<script src="https://flicks.flamapp.ai/tag/8f2c.js">'}</code></div><span className="cp">Copy</span></div>
               <div className="out"><span className="ic"><CodeIcon /></span><div><b>Embed code</b><code>{'<flam-flick id="find-your-solane"></flam-flick>'}</code></div><span className="cp">Copy</span></div>
@@ -320,20 +308,31 @@ function ContactForm() {
   )
 }
 
-function Ask() {
-  const [open, setOpen] = useState(0)
+function Credits() {
   return (
-    <section className="sec" id="pricing">
-      <div className="wrap ask">
-        <div className="col">
-          <div className="price">
+    <section className="sec sec-tight" id="pricing">
+      <div className="wrap">
+        <div className="price">
+          <div className="price-main">
             <h2 className="disp">Your first 1,000 credits <em>are free.</em></h2>
             <p>Every new account gets 1,000 free credits, worth $100. Credits are used when videos are made.</p>
             <Cta>Start creating</Cta>
+          </div>
+          <div className="price-side">
+            <dl><div><dt>1,000</dt><dd>free credits</dd></div><div><dt>$100</dt><dd>of video</dd></div></dl>
             <p className="ent">Making Flicks at volume or across many brands? <a href="#contact">Talk to us</a> about enterprise and bulk plans.</p>
           </div>
-          <div id="contact"><ContactForm /></div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function Ask() {
+  const [open, setOpen] = useState(0)
+  return (
+    <section className="sec">
+      <div className="wrap ask">
         <div className="faq">
           <h3>Questions</h3>
           {FAQ.map(([q, a], i) => (
@@ -343,6 +342,7 @@ function Ask() {
             </div>
           ))}
         </div>
+        <div id="contact"><ContactForm /></div>
       </div>
     </section>
   )
@@ -377,6 +377,7 @@ export function App() {
       <LogoBand />
       <Compare />
       <Steps />
+      <Credits />
       <Ask />
       <Close />
     </main>

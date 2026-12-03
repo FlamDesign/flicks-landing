@@ -1,5 +1,7 @@
 // Content for the landing page. Stills stand in for the Flicks until the videos are made.
 
+import type { Ad } from "./flick"
+
 export type FlickSet = { id: string; ratio: string; shot: string; names: string[] }
 
 const set = (id: string, ratio: string, shot: string, names: string[]): FlickSet => ({ id, ratio, shot, names })
@@ -25,14 +27,14 @@ export const NUMBERS = [
   ["20%", "interaction rate"],
 ] as const
 
-export const INDUSTRIES: { label: string; set: FlickSet; caption: string; frame: string }[] = [
-  { label: "Fashion", set: SETS.sneaker, caption: "Four sneakers, one shot", frame: "9/14" },
-  { label: "Food and drink", set: SETS.drink, caption: "Four flavors, one shot", frame: "9/14" },
-  { label: "Cars", set: SETS.car, caption: "Four cars, one road", frame: "1/1" },
-  { label: "Beauty", set: SETS.lipstick, caption: "Four shades, one hand", frame: "4/5" },
-  { label: "Consumer electronics", set: SETS.headphone, caption: "Four headphones, one light", frame: "1/1" },
-  { label: "Travel", set: SETS.travel, caption: "Four destinations, one window", frame: "9/14" },
-  { label: "Finance", set: SETS.card, caption: "Four cards, one tap", frame: "9/14" },
+export const INDUSTRIES: { label: string; set: FlickSet; caption: string; ad: Ad }[] = [
+  { label: "Fashion", set: SETS.sneaker, caption: "Four sneakers, one shot", ad: { brand: "Kestrel", headline: "Run the city", sub: "The fall drop, in four colorways", cta: "Shop the drop", switcher: "tiles" } },
+  { label: "Food and drink", set: SETS.drink, caption: "Four flavors, one shot", ad: { brand: "Kola Nova", headline: "Pick your cold one", sub: "Four flavors. Zero waiting.", cta: "Find a store", switcher: "pills" } },
+  { label: "Cars", set: SETS.car, caption: "Four cars, one road", ad: { brand: "Solane Motors", headline: "Find your Solane", sub: "The 2027 range is here", cta: "Build yours", switcher: "rail" } },
+  { label: "Beauty", set: SETS.lipstick, caption: "Four shades, one hand", ad: { brand: "Maison Lune", headline: "Velvet Matte", sub: "One lipstick. Four shades.", cta: "Add to bag", switcher: "swatches", tone: "serif" } },
+  { label: "Consumer electronics", set: SETS.headphone, caption: "Four headphones, one light", ad: { brand: "Auren Audio", headline: "Hear it your way", sub: "From $149", cta: "Shop the range", switcher: "tiles" } },
+  { label: "Travel", set: SETS.travel, caption: "Four destinations, one window", ad: { brand: "Halden Hotels", headline: "Wake up somewhere new", sub: "Four stays, one tap apart", cta: "Book a stay", switcher: "pills", tone: "serif" } },
+  { label: "Finance", set: SETS.card, caption: "Four cards, one tap", ad: { brand: "Alder Bank", headline: "One tap. Your way to pay.", sub: "No annual fee", cta: "Get the card", switcher: "swatches" } },
 ]
 
 export const FACTS = [
