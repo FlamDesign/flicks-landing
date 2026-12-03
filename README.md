@@ -13,3 +13,7 @@ npm install
 npm run dev
 npm run build
 ```
+
+## Deploy
+
+Every push to `main` deploys to Cloudflare Pages project `flicks-landing` (https://flicks-landing.pages.dev) through `.github/workflows/cf-pages.yml`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` (with Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`.
