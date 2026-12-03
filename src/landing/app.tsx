@@ -189,28 +189,118 @@ function Compare() {
   )
 }
 
-// The product itself: real screens of the app, one real Flick followed from the chat to its numbers.
-const STEPS = [
-  { title: "Create", line: "Describe it, paste a product link or bring your own clips. The chat sets up the brand, the storyboard and every variation.", shots: ["create-1", "create-2", "create-3", "create-4"], ratio: 1.6, alt: "The Flicks editor: a Flick on the canvas with the chat beside it" },
-  { title: "Publish", line: "Add text, buttons and a call to action on the canvas. Export once and use it as a link, in ads or embedded on your site.", shots: ["publish-1", "publish-2", "publish-3"], ratio: 1.6, alt: "A Flick's page: the player, its link, ad placements and embeds" },
-  { title: "Measure", line: "A video tells you who watched. A Flick tells you what they chose: views, switches and clicks, for every variation.", shots: ["measure-1", "measure-2", "measure-3", "measure-4"], ratio: 1.669, alt: "Flicks analytics: views, interactions, clicks and watch time by day" },
+// The product itself: real screens of the app, one real Flick followed from the prompt to its numbers.
+type Step = { title: string; line: string; shots: string[]; ratio: number; alt: string; typed?: string }
+// A shot is a screen of the app by name, or one of these drawn scenes with how long it stays.
+const DRAWN = { tag: 3400, dsp: 5200, pie: 5200 } as const
+type Drawn = keyof typeof DRAWN
+const isDrawn = (s: string): s is Drawn => s in DRAWN
+const STEPS: Step[] = [
+  { title: "Create", line: "Describe it, paste a product link or bring your own clips. The chat sets up the brand, the storyboard and every variation.", shots: ["create-0", "create-2", "create-3", "create-4"], ratio: 1.6, alt: "Flicks: the Create page with a prompt, then the Flick in the editor with the chat beside it", typed: "A Flick for the IONIQ 5. The same studio shot in white, black and red. Square, 8 seconds." },
+  { title: "Publish", line: "Add text, buttons and a call to action on the canvas. Export once, copy the tag and paste it into your ad platform. It also runs as a link or on your site.", shots: ["publish-1", "tag", "dsp"], ratio: 1.6, alt: "A Flick's page: the player, its link, ad placements and embeds" },
+  { title: "Measure", line: "A video tells you who watched. A Flick tells you what they chose: views, switches and clicks, for every variation.", shots: ["measure-1", "measure-3", "pie"], ratio: 1.669, alt: "Flicks analytics: views, interactions, clicks and watch time by day" },
 ]
 
-/** Screens of one step, shown one after another while its card is the one in front. */
-function Shots({ step, live }: { step: (typeof STEPS)[number]; live: boolean }) {
+const VAST = "https://ads.flamapp.ai/vast/4.2/pl_sample5.xml?click=%%TTD_CLK%%&cb=%%TTD_CACHEBUSTER%%"
+const CARS = ["white", "black", "red"]
+const SHARE = [
+  { name: "Black", clicks: "5.3K", pct: 44, color: "var(--series-1)" },
+  { name: "White", clicks: "4.1K", pct: 34, color: "var(--series-4)" },
+  { name: "Red", clicks: "2.6K", pct: 22, color: "var(--series-5)" },
+]
+
+/** Scenes drawn on the page instead of taken from the app: copying the tag, pasting it into an ad platform, and clicks by variation. */
+function Scene({ kind }: { kind: Drawn }) {
+  if (kind === "tag") return (
+    <>
+      <img className="t-flick" src="/ui/ioniq-white.jpg" alt="" loading="lazy" />
+      <div className="t-card">
+        <img src="/ui/tag.jpg" alt="The Tag panel: the ad platform, the format and the tag to copy" loading="lazy" />
+        <span className="t-done">Copied</span>
+        <svg className="t-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.9L10.6 19z" /></svg>
+      </div>
+    </>
+  )
+  if (kind === "dsp") return (
+    <>
+      <div className="d-side"><b />{[70, 52, 64, 44, 58, 48].map((w, k) => <i key={k} style={{ width: `${w}%` }} />)}</div>
+      <div className="d-main">
+        <div className="d-top"><i style={{ width: "9em" }} /><i style={{ width: "14em" }} /><u /></div>
+        <div className="d-body">
+          <div className="d-form">
+            <i style={{ width: "30%" }} /><div className="d-field" />
+            <span className="d-label">Third-party tag</span>
+            <div className="d-area"><code>{VAST}</code><em className="caret" /></div>
+            <div className="d-row"><div className="d-field" /><div className="d-field" /></div>
+          </div>
+          <div className="d-prev">
+            <span className="d-label">Preview</span>
+            <div className="d-ad">{CARS.map((c) => <img key={c} src={`/ui/ioniq-${c}.jpg`} alt="" loading="lazy" />)}</div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+  let run = 0
+  return (
+    <>
+      <div className="p-head"><b>Clicks by variation</b><span>Last 7 days</span></div>
+      <div className="p-body">
+        <div className="p-pie">
+          <svg viewBox="0 0 42 42" role="img" aria-label="Clicks by variation: Black 44%, White 34%, Red 22%">
+            {SHARE.map((s, k) => {
+              const off = -run
+              run += s.pct
+              return <circle key={s.name} cx="21" cy="21" r="15.9155" pathLength={100} style={{ stroke: s.color, strokeDasharray: `${s.pct - 0.7} ${100 - s.pct + 0.7}`, strokeDashoffset: off, animationDelay: `${0.25 + k * 0.45}s` }} />
+            })}
+          </svg>
+          <div className="p-mid"><b>12K</b><span>clicks</span></div>
+        </div>
+        <ul className="p-list">
+          {SHARE.map((s, k) => (
+            <li key={s.name} style={{ animationDelay: `${0.4 + k * 0.45}s` }}>
+              <img src={`/ui/ioniq-${s.name.toLowerCase()}.jpg`} alt="" loading="lazy" />
+              <span className="p-name"><u style={{ background: s.color }} />{s.name}</span>
+              <b>{s.pct}%</b><small>{s.clicks} clicks</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
+
+/** Screens of one step, shown one after another while its card is the one in front. A step with `typed` opens on its first screen with that prompt being written. */
+function Shots({ step, live }: { step: Step; live: boolean }) {
+  const calm = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const text = step.typed ?? ""
   const [i, setI] = useState(0)
+  const [n, setN] = useState(calm ? text.length : 0)
   useEffect(() => {
-    if (!live) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const t = window.setInterval(() => setI((n) => (n + 1) % step.shots.length), 2200)
-    return () => window.clearInterval(t)
-  }, [live, step.shots.length])
+    if (!live || calm) return
+    let t: number
+    if (text && i === 0) {
+      // write the prompt, hold it a moment, then move on
+      t = n < text.length ? window.setTimeout(() => setN(n + 1), n === 0 ? 700 : 34) : window.setTimeout(() => setI(1), 1300)
+    } else {
+      const cur = step.shots[i]
+      t = window.setTimeout(() => { const next = (i + 1) % step.shots.length; if (next === 0) setN(0); setI(next) }, isDrawn(cur) ? DRAWN[cur] : 2200)
+    }
+    return () => window.clearTimeout(t)
+  }, [live, calm, i, n, text, step.shots])
   return (
     <div className="shots-col">
       <div className="shots" style={{ "--r": step.ratio } as CSSProperties}>
-        {step.shots.map((name, n) => <img key={name} src={`/ui/${name}.jpg`} alt={n === i ? step.alt : ""} aria-hidden={n !== i} className={n === i ? "on" : ""} loading="lazy" />)}
+        {step.shots.map((name, k) => isDrawn(name) ? (
+          <div key={name} className={`shot draw d-${name}${k === i ? " on" : ""}`} aria-hidden={k !== i}><Scene kind={name} /></div>
+        ) : (
+          <div key={name} className={`shot${k === i ? " on" : ""}${text && k === 0 ? " typed" : ""}`} aria-hidden={k !== i}>
+            <img src={`/ui/${name}.jpg`} alt={k === i ? step.alt : ""} loading="lazy" />
+            {text && k === 0 && <p className="typing">{text.slice(0, n)}<i className="caret" /></p>}
+          </div>
+        ))}
       </div>
-      <div className="segs" aria-hidden="true">{step.shots.map((name, n) => <i key={name} className={n === i ? "on" : ""} />)}</div>
+      <div className="segs" aria-hidden="true">{step.shots.map((name, k) => <i key={name} className={k === i ? "on" : ""} />)}</div>
     </div>
   )
 }
@@ -342,7 +432,7 @@ function Ask() {
 
 function Close() {
   return (
-    <>
+    <div className="outro">
       <section className="end">
         <h2 className="disp">Make your <em>first Flick.</em></h2>
         <p className="fine">Start with 1,000 free credits, worth $100.</p>
@@ -357,7 +447,7 @@ function Close() {
           <div className="foot-bot"><span>© 2026 Flam. All rights reserved.</span><div className="soc"><span>LinkedIn</span><span>Instagram</span><span>X</span><span>YouTube</span></div></div>
         </div>
       </footer>
-    </>
+    </div>
   )
 }
 
