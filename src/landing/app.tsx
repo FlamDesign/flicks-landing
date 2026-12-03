@@ -267,7 +267,6 @@ function Steps() {
           ))}
         </div>
       </div>
-      <div className="wrap"><div className="head after"><Cta>Start creating</Cta></div></div>
     </section>
   )
 }

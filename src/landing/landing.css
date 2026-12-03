@@ -802,3 +802,4 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .stack-stick{height:100svh}
 .stack{height:calc(var(--n) * 100svh)}
 }
+.steps{padding-bottom:40px}
