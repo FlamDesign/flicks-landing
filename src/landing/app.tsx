@@ -21,7 +21,7 @@ function HeroFlick({ set, className }: { set: FlickSet; className: string }) {
       </button>
       <div className={`strip ${className}`}>
         <Thumbs set={set} index={f.index} pick={f.pick} className="strip-thumbs" />
-        <span className="tap">Tap to switch</span>
+        <span className="tap">Tap to try</span>
       </div>
     </>
   )
