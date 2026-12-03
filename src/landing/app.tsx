@@ -154,12 +154,13 @@ function Frame({ p, flick }: { p: Placement; flick: boolean }) {
   )
 }
 
+// Every placement at one level: one row of choices, no category first.
+const PLACEMENTS = GROUPS.flatMap((g) => g.placements.map((p) => ({ p, g })))
+
 function Compare() {
-  const [g, setG] = useState(0)
-  const [pi, setPi] = useState(0)
+  const [i, setI] = useState(0)
   const [side, setSide] = useState<"today" | "flicks">("flicks")
-  const group = GROUPS[g]
-  const p = group.placements[pi]
+  const { p, g } = PLACEMENTS[i]
   return (
     <section className="sec">
       <div className="wrap">
@@ -167,36 +168,35 @@ function Compare() {
           <h2 className="disp">The same space. <em>A lot more in it.</em></h2>
           <p className="sub">Pick something you run today. See it as a Flick, and how it gets there.</p>
         </div>
-        <div className="chips" role="tablist" aria-label="Where it runs">
-          {GROUPS.map((x, n) => <button key={x.label} type="button" role="tab" aria-selected={n === g} className={`chip${n === g ? " on" : ""}`} onClick={() => { setG(n); setPi(0) }}>{x.label}</button>)}
+        <div className="chips" role="tablist" aria-label="Placement">
+          {PLACEMENTS.map((x, n) => <button key={x.p.label} type="button" role="tab" aria-selected={n === i} className={`chip${n === i ? " on" : ""}`} onClick={() => setI(n)}>{x.p.label}</button>)}
         </div>
-        <div className="tabs" role="tablist" aria-label="Placement">
-          {group.placements.map((x, n) => <button key={x.label} type="button" role="tab" aria-selected={n === pi} className={n === pi ? "on" : ""} onClick={() => setPi(n)}>{x.label}</button>)}
-        </div>
-        <div className="toggle" role="group" aria-label="Show">
-          <button type="button" className={side === "today" ? "on" : ""} onClick={() => setSide("today")}>Today</button>
-          <button type="button" className={side === "flicks" ? "on" : ""} onClick={() => setSide("flicks")}>With Flicks</button>
-        </div>
-        <div className="cmp" data-side={side}>
-          <div className="side old">
-            <div className="side-h"><span className="tag">Today</span><p>{p.today}</p></div>
-            <Frame key={`${p.label}-t`} p={p} flick={false} />
+        <div className="cmp2">
+          <div className="why">
+            <h3>{p.label}</h3>
+            <div className="vs old"><span className="tag">Today</span><p>{p.today}</p></div>
+            <div className="vs new"><span className="tag">With Flicks</span><p>{p.flicks}</p></div>
+            {g.stat && <div className="big"><b>{g.stat[0]}</b><span>{g.stat[1]}</span></div>}
           </div>
-          <div className="side new">
-            <div className="side-h"><span className="tag">With Flicks</span><p>{p.flicks}</p></div>
-            <Frame key={`${p.label}-f`} p={p} flick />
-          </div>
-        </div>
-        <div className={`get${group.stat ? "" : " nostat"}`}>
-          <div>
-            <p><b>{group.gets[0]}</b> {group.gets[1]}</p>
+          <div className="how">
+            <span className="tag">How it gets there</span>
+            <p><b>{g.gets[0]}</b> {g.gets[1]}</p>
             <div className="plats">
-              {group.logos.map(([file, name, named]) => named
+              {g.logos.map(([file, name, named]) => named
                 ? <span className="pl" key={name}><img src={`/logos/${file}`} alt="" loading="lazy" />{name}</span>
                 : <img key={name} src={`/logos/${file}`} alt={name} loading="lazy" />)}
             </div>
           </div>
-          {group.stat && <div className="big"><b>{group.stat[0]}</b><span>{group.stat[1]}</span></div>}
+          <div className="stage">
+            <div className="toggle" role="group" aria-label="Show">
+              <button type="button" className={side === "today" ? "on" : ""} onClick={() => setSide("today")}>Today</button>
+              <button type="button" className={side === "flicks" ? "on" : ""} onClick={() => setSide("flicks")}>With Flicks</button>
+            </div>
+            <div className="cmp" data-side={side}>
+              <div className="side old"><span className="tag">Today</span><Frame key={`${p.label}-t`} p={p} flick={false} /></div>
+              <div className="side new"><span className="tag">With Flicks</span><Frame key={`${p.label}-f`} p={p} flick /></div>
+            </div>
+          </div>
         </div>
         <p className="closing">Same placement, no rebuild. More products seen, and a reason to tap.</p>
       </div>

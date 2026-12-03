@@ -72,7 +72,7 @@ export const GROUPS: Group[] = [
     placements: [
       { label: "Catalog ad", frame: "feed", set: SETS.jacket, brand: "Arden & Vale", headline: "The Fall Outerwear Edit", sub: "Free shipping over $150", cta: "Shop now", today: "Four stills in a row. Most people see the first one.", flicks: "One video. Four jackets, on the same model, in the same turn." },
       { label: "Video ad", frame: "story", set: SETS.drink, brand: "Kola Nova", headline: "Pick your cold one", sub: "Four flavors. Zero waiting.", cta: "Find a store", today: "One video, one flavor. The rest of the range waits for another ad.", flicks: "The same eight seconds, with every flavor one tap away." },
-      { label: "Display banner", frame: "banner", set: SETS.headphone, brand: "Auren Audio", headline: "Hear it your way", sub: "From $149", cta: "Shop the range", today: "A still image in a box. Easy to scroll past.", flicks: "The same 300 × 250 slot, now a video people can switch." },
+      { label: "Banner ad", frame: "banner", set: SETS.headphone, brand: "Auren Audio", headline: "Hear it your way", sub: "From $149", cta: "Shop the range", today: "A still image in a box. Easy to scroll past.", flicks: "The same 300 × 250 slot, now a video people can switch." },
     ],
   },
   {
@@ -81,7 +81,7 @@ export const GROUPS: Group[] = [
     logos: [["shopify.svg", "Shopify", true], ["wix.svg", "Wix"], ["webflow.svg", "Webflow"], ["wordpress.svg", "WordPress", true], ["react.svg", "React", true], ["apple.svg", "iOS", true], ["android.svg", "Android", true]],
     placements: [
       { label: "Product page", frame: "pdp", set: SETS.lipstick, brand: "Maison Lune", headline: "Velvet Matte Lipstick", sub: "$32", cta: "Add to bag", today: "A photo gallery. Each shade is another click and another load.", flicks: "Every shade in motion, in the same hand, on one tap." },
-      { label: "Website banner", frame: "hero", set: SETS.car, brand: "Solane Motors", headline: "Find your Solane", sub: "The 2027 range is here", cta: "Build yours", today: "One model gets the homepage. The others sit behind a menu.", flicks: "The whole range takes the same bend, in the same banner." },
+      { label: "Site banner", frame: "hero", set: SETS.car, brand: "Solane Motors", headline: "Find your Solane", sub: "The 2027 range is here", cta: "Build yours", today: "One model gets the homepage. The others sit behind a menu.", flicks: "The whole range takes the same bend, in the same banner." },
     ],
   },
   {

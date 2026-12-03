@@ -694,3 +694,45 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .lp .fact{display:block}
 /* selected chips are tinted in ember, so white stays for the CTAs alone */
 .lp .chip.on,.lp .toggle button.on{background:rgb(245 115 0 / .16);color:#fff;box-shadow:inset 0 0 0 1px var(--ember-200)}
+
+/* fold 3, v4: one row of placements; the benefit beside the two frames */
+.cmp2{display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"why stage" "how stage";gap:20px;margin-top:36px}
+.why,.how{background:var(--card);border-radius:30px;padding:30px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.why{grid-area:why;gap:26px}
+.why h3{margin:0;font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1.05}
+.vs{display:flex;flex-direction:column;gap:8px}
+.vs .tag{color:var(--dim);text-transform:uppercase}
+.vs.old p{font-size:17px;color:var(--muted)}
+.vs.new{padding-left:18px;border-left:2px solid var(--ember)}
+.vs.new .tag{color:var(--ember-200)}
+.vs.new p{font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.015em;color:#fff;text-wrap:pretty}
+.why .big{text-align:left;margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:12px}
+.why .big b{display:inline;font-size:60px}
+.why .big span{font-size:17px;color:var(--fg)}
+.how{grid-area:how;gap:12px}
+.how .tag{text-transform:uppercase;color:var(--dim)}
+.how p{color:var(--muted);font-size:16px}
+.how p b{color:var(--fg);font-weight:600}
+.how .plats{margin-top:6px;gap:14px 22px}
+.how .plats img{height:20px}
+.how .pl{font-size:14px}
+.stage{grid-area:stage;min-width:0;display:flex;flex-direction:column}
+.stage .cmp{flex:1}
+.stage .side{min-height:670px;padding:20px;gap:14px}
+.stage .side>.tag{text-transform:uppercase}
+.stage .pdp-grid{gap:12px;padding:4px 12px 12px}
+.stage .pdp-info b{font-size:16px}
+@media (max-width:1000px) and (min-width:761px){.cmp2{grid-template-columns:minmax(0,1fr);grid-template-areas:"why" "stage" "how";grid-template-rows:auto}}
+@media (max-width:760px){
+.cmp2{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"why" "stage" "how";gap:14px;margin-top:24px}
+.why,.how{padding:22px;border-radius:24px}
+.why{gap:20px}
+.why h3{font-size:28px}
+.vs.new p{font-size:20px}
+.why .big b{font-size:48px}
+.stage .side,.cmp .side{min-height:640px;padding:16px}
+}
+.stage .side{min-height:730px}
+.lp .closing{margin-top:40px}
+.pdp-grid .ad-name{display:none}
+@media (max-width:760px){.stage .side,.cmp .side{min-height:660px}.lp .closing{margin-top:26px}}
