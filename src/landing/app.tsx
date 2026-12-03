@@ -160,7 +160,7 @@ const PLACEMENTS = GROUPS.flatMap((g) => g.placements.map((p) => ({ p, g })))
 function Compare() {
   const [i, setI] = useState(0)
   const [side, setSide] = useState<"today" | "flicks">("flicks")
-  const { p, g } = PLACEMENTS[i]
+  const { p } = PLACEMENTS[i]
   return (
     <section className="sec">
       <div className="wrap">
@@ -176,16 +176,6 @@ function Compare() {
             <h3>{p.label}</h3>
             <div className="vs old"><span className="tag">Today</span><p>{p.today}</p></div>
             <div className="vs new"><span className="tag">With Flicks</span><p>{p.flicks}</p></div>
-            {g.stat && <div className="big"><b>{g.stat[0]}</b><span>{g.stat[1]}</span></div>}
-            <div className="how">
-              <span className="tag">How it gets there</span>
-              <p><b>{g.gets[0]}</b> {g.gets[1]}</p>
-              <div className="plats">
-                {g.logos.map(([file, name, named]) => named
-                  ? <span className="pl" key={name}><img src={`/logos/${file}`} alt="" loading="lazy" />{name}</span>
-                  : <img key={name} src={`/logos/${file}`} alt={name} loading="lazy" />)}
-              </div>
-            </div>
           </div>
           <div className="stage">
             <div className="toggle" role="group" aria-label="Show">

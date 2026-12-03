@@ -757,3 +757,7 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .stage .side,.cmp .side{padding:16px;min-height:640px}
 .stage .side.new{box-shadow:none}
 }
+.why{justify-content:center;gap:30px}
+.vs.new p{font-size:28px}
+.vs.old p{font-size:18px}
+@media (max-width:760px){.vs.new p{font-size:21px}.vs.old p{font-size:16px}}
