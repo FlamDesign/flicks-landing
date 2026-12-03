@@ -172,19 +172,14 @@ function Compare() {
           {PLACEMENTS.map((x, n) => <button key={x.p.label} type="button" role="tab" aria-selected={n === i} className={`chip${n === i ? " on" : ""}`} onClick={() => setI(n)}>{x.p.label}</button>)}
         </div>
         <div className="cmp2">
-          <div className="why">
-            <h3>{p.label}</h3>
-            <div className="vs old"><span className="tag">Today</span><p>{p.today}</p></div>
-            <div className="vs new"><span className="tag">With Flicks</span><p>{p.flicks}</p></div>
-          </div>
           <div className="stage">
             <div className="toggle" role="group" aria-label="Show">
               <button type="button" className={side === "today" ? "on" : ""} onClick={() => setSide("today")}>Today</button>
               <button type="button" className={side === "flicks" ? "on" : ""} onClick={() => setSide("flicks")}>With Flicks</button>
             </div>
             <div className="cmp" data-side={side}>
-              <div className="side old"><span className="tag">Today</span><Frame key={`${p.label}-t`} p={p} flick={false} /></div>
-              <div className="side new"><span className="tag">With Flicks</span><Frame key={`${p.label}-f`} p={p} flick /></div>
+              <div className="side old"><div className="side-h"><span className="tag">Today</span><p>{p.today}</p></div><Frame key={`${p.label}-t`} p={p} flick={false} /></div>
+              <div className="side new"><div className="side-h"><span className="tag">With Flicks</span><p>{p.flicks}</p></div><Frame key={`${p.label}-f`} p={p} flick /></div>
             </div>
           </div>
         </div>

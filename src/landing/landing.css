@@ -761,3 +761,11 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .vs.new p{font-size:28px}
 .vs.old p{font-size:18px}
 @media (max-width:760px){.vs.new p{font-size:21px}.vs.old p{font-size:16px}}
+/* fold 3, v6: only the comparison card */
+.cmp2{display:block;max-width:1040px;margin-left:auto;margin-right:auto}
+.stage .side{min-height:760px;padding:30px}
+.stage .side-h .tag{text-transform:uppercase}
+.stage .side-h p{font-size:17px;max-width:40ch}
+.stage .side.old .side-h p{color:var(--muted)}
+.stage .pdp-info b{font-size:19px}
+@media (max-width:760px){.stage .side,.cmp .side{min-height:700px;padding:18px}.stage .side-h p{font-size:16px}}
