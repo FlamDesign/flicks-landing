@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -189,77 +189,85 @@ function Compare() {
   )
 }
 
-const LinkIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
-const TagIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11l8-8h9v9l-8 8z" /><circle cx="16" cy="8" r="1.4" /></svg>
-const CodeIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg>
+// The product itself: real screens of the app, one real Flick followed from the chat to its numbers.
+const STEPS = [
+  { title: "Create", line: "Describe it, paste a product link or bring your own clips. The chat sets up the brand, the storyboard and every variation.", shots: ["create-1", "create-2", "create-3", "create-4"], ratio: 1.6, alt: "The Flicks editor: a Flick on the canvas with the chat beside it" },
+  { title: "Publish", line: "Add text, buttons and a call to action on the canvas. Export once and use it as a link, in ads or embedded on your site.", shots: ["publish-1", "publish-2", "publish-3"], ratio: 1.6, alt: "A Flick's page: the player, its link, ad placements and embeds" },
+  { title: "Measure", line: "A video tells you who watched. A Flick tells you what they chose: views, switches and clicks, for every variation.", shots: ["measure-1", "measure-2", "measure-3", "measure-4"], ratio: 1.669, alt: "Flicks analytics: views, interactions, clicks and watch time by day" },
+]
 
-const VARIATIONS = [
-  [1, "Black trail", "Best click rate", "186K", "121K", "4.4K", "2.4%"],
-  [0, "Red runner", "Starts here", "212K", "118K", "3.1K", "1.5%"],
-  [2, "Cream retro", "", "158K", "93K", "2.6K", "1.6%"],
-  [3, "Lime racer", "", "131K", "73K", "1.9K", "1.5%"],
-] as const
-
-function Steps() {
-  const car = useFlick(SETS.car)
+/** Screens of one step, shown one after another while its card is the one in front. */
+function Shots({ step, live }: { step: (typeof STEPS)[number]; live: boolean }) {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (!live) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const t = window.setInterval(() => setI((n) => (n + 1) % step.shots.length), 2200)
+    return () => window.clearInterval(t)
+  }, [live, step.shots.length])
   return (
-    <section className="sec glow-r">
+    <div className="shots-col">
+      <div className="shots" style={{ "--r": step.ratio } as CSSProperties}>
+        {step.shots.map((name, n) => <img key={name} src={`/ui/${name}.jpg`} alt={n === i ? step.alt : ""} aria-hidden={n !== i} className={n === i ? "on" : ""} loading="lazy" />)}
+      </div>
+      <div className="segs" aria-hidden="true">{step.shots.map((name, n) => <i key={name} className={n === i ? "on" : ""} />)}</div>
+    </div>
+  )
+}
+
+/** Cards that stack as the page scrolls: the next one rises over the one before, which tips back. */
+function Steps() {
+  const track = useRef<HTMLDivElement>(null)
+  const cards = useRef<(HTMLElement | null)[]>([])
+  const [active, setActive] = useState(0)
+  useEffect(() => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let raf = 0
+    const place = () => {
+      raf = 0
+      const el = track.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const span = (r.height - window.innerHeight) / (STEPS.length - 1)
+      const p = Math.max(0, Math.min(STEPS.length - 1, -r.top / span))
+      cards.current.forEach((c, i) => {
+        if (!c) return
+        const d = p - i
+        if (d <= -1) c.style.transform = "translateY(100vh)"
+        else if (d < 0) c.style.transform = `translateY(${-d * 100}vh)`
+        else {
+          const t = Math.min(d, 1)
+          c.style.transform = calm ? `scale(${1 - 0.05 * t})` : `perspective(1800px) translateY(${-t * 3.5}%) scale(${1 - 0.07 * t}) rotateX(${t * 5}deg)`
+        }
+        c.style.setProperty("--dim", String(d > 0 ? Math.min(d, 1) * 0.55 : 0))
+      })
+      setActive(Math.round(p))
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(place) }
+    place()
+    window.addEventListener("scroll", on, { passive: true })
+    window.addEventListener("resize", on)
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf) }
+  }, [])
+  return (
+    <section className="sec steps glow-r">
       <div className="wrap">
         <div className="head">
           <h2 className="disp">Create it. Publish it. <em>See what people chose.</em></h2>
           <p className="sub">No shoot and no edit suite. And once it is live, every tap tells you something.</p>
         </div>
-        <div className="bento">
-          <div className="cell">
-            <div className="step"><span className="ix">01</span><h3>Create</h3><p>Describe it, or paste a product link. Approve the storyboard before any video is made.</p></div>
-            <div className="ui">
-              <div className="prompt"><span>A Flick for our fall sneaker drop. Four colorways, same street shot, vertical.</span>
-                <div className="row"><span className="pill"><LinkIcon />Product link</span><span className="pill">9:16</span><span className="pill x8">8 sec</span><span className="go">Send</span></div></div>
-              <div className="board">{SETS.sneaker.names.map((n, i) => <div key={n}><img src={img(SETS.sneaker, i)} alt="" loading="lazy" /><span>{n}</span></div>)}</div>
-              <div className="make"><div><b>Make 4 videos</b><small>Storyboard approved · 9:16 · 8 seconds each</small></div><span className="go">Make</span></div>
-            </div>
-          </div>
-          <div className="cell">
-            <div className="step"><span className="ix">02</span><h3>Publish</h3><p>Add text, buttons and a call to action on the canvas. Export once and use it everywhere.</p></div>
-            <div className="ui">
-              <AdFlick set={SETS.car} ratio="16/9" flick={car} ad={{ brand: "Solane Motors", headline: "Find your Solane", sub: "The 2027 range is here", cta: "Build yours", wide: true }} />
-              <div className="out"><span className="ic"><LinkIcon /></span><div><b>Link</b><code>flicks.flamapp.ai/f/find-your-solane</code></div><span className="cp">Copy</span></div>
-              <div className="out"><span className="ic"><TagIcon /></span><div><b>Ad tag</b><code>{'<script src="https://flicks.flamapp.ai/tag/8f2c.js">'}</code></div><span className="cp">Copy</span></div>
-              <div className="out"><span className="ic"><CodeIcon /></span><div><b>Embed code</b><code>{'<flam-flick id="find-your-solane"></flam-flick>'}</code></div><span className="cp">Copy</span></div>
-            </div>
-          </div>
-          <div className="cell wide">
-            <div className="step"><span className="ix">03</span><h3>Measure</h3><p>A video tells you who watched. A Flick tells you what they chose: which version got the views, the taps and the clicks.</p>
-              <div className="stat"><b>20%</b><span>interaction rate</span></div>
-              <div className="src"><h4>By source</h4>
-                {[["Ads", "93%", "640K"], ["Embeds", "7%", "47K"], ["Link", "1%", "144"]].map(([n, w, v]) => <div key={n}><span>{n}</span><i><u style={{ width: w }} /></i><em>{v}</em></div>)}
-              </div>
-            </div>
-            <div className="dash">
-              <div className="tiles">
-                {[["Views", "687K", "About 102K a day", "var(--series-1)"], ["Interactions", "405K", "0.59 per view", "var(--series-3)"], ["Clicks", "12K", "1.7% of views", "var(--series-4)"], ["Avg watch time", "7.3s", "1,398 h watched", "var(--series-5)"]].map(([l, v, s, c], n) => (
-                  <div className={`tile${n === 0 ? " on" : ""}`} key={l}><small><i style={{ background: c }} />{l}</small><b>{v}</b><em>{s}</em></div>
-                ))}
-              </div>
-              <div className="chart"><h4>Views by day</h4><p>Nov 26 to Dec 2</p>
-                <svg viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true"><g stroke="oklch(1 0 0 / .08)"><path d="M0 30H600M0 65H600M0 100H600" /></g><path d="M0 96C50 90 60 70 100 66S160 84 200 72 260 34 300 40 360 60 400 46 460 18 500 24 570 40 600 30V130H0Z" style={{ fill: "color-mix(in oklch, var(--series-1) 16%, transparent)" }} /><path d="M0 96C50 90 60 70 100 66S160 84 200 72 260 34 300 40 360 60 400 46 460 18 500 24 570 40 600 30" fill="none" style={{ stroke: "var(--series-1)" }} strokeWidth="2.5" vectorEffect="non-scaling-stroke" /></svg>
-              </div>
-              <div className="vars"><h4>Variations</h4><p>How each variation did, and which gets the most clicks</p>
-                <div className="vt">
-                  <span className="h">Variation</span><span className="h r">Views</span><span className="h r x">Interactions</span><span className="h r x">Clicks</span><span className="h r">Click rate</span>
-                  {VARIATIONS.map(([i, name, badge, a, b, c, d]) => (
-                    <div className="vr" key={name}>
-                      <span className="nm"><img src={img(SETS.sneaker, i)} alt="" loading="lazy" />{name}{badge && <i className={`badge${badge.startsWith("Best") ? " win" : ""}`}>{badge}</i>}</span>
-                      <span className="r">{a}</span><span className="r x">{b}</span><span className="r x">{c}</span><span className="r">{d}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="head after"><Cta>Start creating</Cta></div>
       </div>
+      <div className="stack" ref={track} style={{ "--n": STEPS.length } as CSSProperties}>
+        <div className="stack-stick">
+          {STEPS.map((st, i) => (
+            <article key={st.title} className={`card c${i + 1}`} ref={(el) => { cards.current[i] = el }}>
+              <div className="card-copy"><h3>{st.title}</h3><p>{st.line}</p></div>
+              <Shots step={st} live={active === i} />
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="wrap"><div className="head after"><Cta>Start creating</Cta></div></div>
     </section>
   )
 }

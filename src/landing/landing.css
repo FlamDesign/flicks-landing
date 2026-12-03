@@ -769,3 +769,36 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .stage .side.old .side-h p{color:var(--muted)}
 .stage .pdp-info b{font-size:19px}
 @media (max-width:760px){.stage .side,.cmp .side{min-height:700px;padding:18px}.stage .side-h p{font-size:16px}}
+
+/* fold 4, v2: the real product, as cards that stack on scroll */
+.steps .head{margin-bottom:0}
+.stack{height:calc(var(--n) * 100vh)}
+.stack-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.card{grid-area:1/1;position:relative;width:min(1200px,calc(100% - 80px));height:min(calc(100vh - 96px),720px);border-radius:36px;padding:44px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:44px;align-items:center;overflow:hidden;transform-origin:50% 0;will-change:transform;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12),0 -30px 70px -30px rgb(0 0 0 / .55)}
+.card::after{content:"";position:absolute;inset:0;background:#140a06;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
+.card.c1{background:linear-gradient(160deg,#4a3324,#35281f 60%)}
+.card.c2{background:linear-gradient(160deg,#7a3413,#4a2410 65%)}
+.card.c3{background:linear-gradient(160deg,#c2591f,var(--ember-600) 70%)}
+.card-copy{display:flex;flex-direction:column;gap:16px}
+.card-copy h3{margin:0;font-size:clamp(40px,4.4vw,64px);font-weight:600;letter-spacing:-0.04em;line-height:1}
+.card-copy p{font-size:19px;line-height:1.5;color:rgb(255 255 255 / .9)}
+.shots-col{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
+.shots{position:relative;width:min(100%,calc((min(100vh - 96px,720px) - 130px) * var(--r)));aspect-ratio:var(--r);border-radius:14px;overflow:hidden;background:#1b1512;box-shadow:0 0 0 1px rgb(255 255 255 / .16),0 30px 60px -24px rgb(0 0 0 / .7)}
+.shots img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .28s ease}
+.shots img.on{opacity:1}
+.segs{display:flex;gap:6px}
+.segs i{display:block;width:26px;height:3px;border-radius:2px;background:rgb(255 255 255 / .28);transition:background .2s ease}
+.segs i.on{background:#fff}
+.steps .head.after{margin-top:8px}
+@media (max-width:900px){
+.card{width:calc(100% - 32px);height:min(calc(100svh - 72px),600px);padding:24px 20px;border-radius:26px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px;align-items:start}
+.card-copy{gap:10px}
+.card-copy h3{font-size:36px}
+.card-copy p{font-size:16px}
+.shots-col{height:100%;justify-content:flex-start}
+.shots{width:100%;aspect-ratio:auto;flex:1;min-height:0;max-height:340px}
+.card.c1 .shots img{object-position:14% 0}
+.card.c2 .shots img{object-position:8% 0}
+.stack-stick{height:100svh}
+.stack{height:calc(var(--n) * 100svh)}
+}
