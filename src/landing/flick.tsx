@@ -46,13 +46,11 @@ export type Ad = {
   headline?: string
   sub?: string
   cta?: string
-  /** tiles: a row of thumbnails. rail: a column on the right edge. pills: the version names. swatches: round thumbnails with the current name. */
-  switcher?: "tiles" | "rail" | "pills" | "swatches"
+  /** tiles: a row of thumbnails. rail: a column on the right edge. strip: thumbnails across the full width. swatches: round thumbnails. */
+  switcher?: "tiles" | "rail" | "strip" | "swatches"
   tone?: "serif"
   /** Landscape layout: copy on the left, thumbnails bottom right. */
   wide?: boolean
-  /** Show the name of the version that is playing. */
-  named?: boolean
   hint?: boolean
 }
 
@@ -62,19 +60,17 @@ export function AdFlick({ set, ratio, ad, still, flick, className }: { set: Flic
   const f = flick ?? own
   const index = still ? 0 : f.index
   const sw = ad.switcher ?? "tiles"
-  const name = set.names[index]
   const cls = ["ad", `sw-${sw}`, ad.wide && "wide", ad.tone && `tone-${ad.tone}`, still && "is-still", className].filter(Boolean).join(" ")
   return (
     <div className={cls} style={{ aspectRatio: ratio }} onClick={still ? undefined : f.next}>
-      {still ? <img className="still" src={img(set, 0)} alt={`${set.shot}: ${name}`} /> : <Layers set={set} index={index} />}
+      {still ? <img className="still" src={img(set, 0)} alt={`${set.shot}: ${set.names[0]}`} /> : <Layers set={set} index={index} />}
       <div className="ad-in">
         <div className="ad-top">
           {ad.brand && <span className="ad-brand">{ad.brand}</span>}
           {!still && ad.hint && <span className="ad-hint">Tap to switch</span>}
         </div>
-        {(ad.headline || ad.sub || (ad.named && sw !== "swatches")) && (
+        {(ad.headline || ad.sub) && (
           <div className="ad-copy">
-            {ad.named && sw !== "swatches" && <span className="ad-name">{name}</span>}
             {ad.headline && <b>{ad.headline}</b>}
             {ad.sub && <small>{ad.sub}</small>}
           </div>
@@ -82,11 +78,10 @@ export function AdFlick({ set, ratio, ad, still, flick, className }: { set: Flic
         {!still && (
           <div className="ad-sw" role="group" aria-label="Versions">
             {set.names.map((n, i) => (
-              <button key={n} type="button" className={i === index ? "on" : ""} aria-label={sw === "pills" ? undefined : n} aria-pressed={i === index} onClick={(e) => { e.stopPropagation(); f.pick(i) }}>
-                {sw === "pills" ? n : <img src={img(set, i)} alt="" />}
+              <button key={n} type="button" className={i === index ? "on" : ""} aria-label={n} aria-pressed={i === index} onClick={(e) => { e.stopPropagation(); f.pick(i) }}>
+                <img src={img(set, i)} alt="" />
               </button>
             ))}
-            {sw === "swatches" && <span className="ad-name">{name}</span>}
           </div>
         )}
         {ad.cta && <span className="ad-cta">{ad.cta}</span>}

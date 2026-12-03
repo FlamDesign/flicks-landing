@@ -105,7 +105,7 @@ function Frame({ p, flick }: { p: Placement; flick: boolean }) {
     <div className="feed">
       {who}
       {flick
-        ? <AdFlick set={p.set} ratio="1/1" ad={{ brand: p.brand, switcher: "rail", named: true }} />
+        ? <AdFlick set={p.set} ratio="1/1" ad={{ brand: p.brand, switcher: "rail" }} />
         : <div className="catalog"><img src={img(p.set, 0)} alt={p.set.names[0]} /><img src={img(p.set, 1)} alt="" /></div>}
       <div className="adrow"><div><b>{p.headline}</b><small>{p.sub}</small></div><span className="adbtn">{p.cta}</span></div>
       {!flick && <div className="dots"><i className="on" /><i /><i /><i /></div>}
@@ -115,14 +115,14 @@ function Frame({ p, flick }: { p: Placement; flick: boolean }) {
   if (p.frame === "story") return (
     <div className="feed tall">
       {who}
-      <AdFlick set={p.set} ratio="9/14" still={still} ad={{ brand: p.brand, headline: p.headline, sub: p.sub, cta: p.cta, switcher: "pills" }} />
+      <AdFlick set={p.set} ratio="9/14" still={still} ad={{ brand: p.brand, headline: p.headline, sub: p.sub, cta: p.cta, switcher: "strip" }} />
       {acts}
     </div>
   )
   if (p.frame === "post") return (
     <div className="feed tall">
       {who}
-      <AdFlick set={p.set} ratio="9/14" still={still} ad={{ headline: p.headline, cta: p.cta, switcher: "rail", named: true }} />
+      <AdFlick set={p.set} ratio="9/14" still={still} ad={{ headline: p.headline, cta: p.cta, switcher: "rail" }} />
       {acts}
     </div>
   )
@@ -177,14 +177,14 @@ function Compare() {
             <div className="vs old"><span className="tag">Today</span><p>{p.today}</p></div>
             <div className="vs new"><span className="tag">With Flicks</span><p>{p.flicks}</p></div>
             {g.stat && <div className="big"><b>{g.stat[0]}</b><span>{g.stat[1]}</span></div>}
-          </div>
-          <div className="how">
-            <span className="tag">How it gets there</span>
-            <p><b>{g.gets[0]}</b> {g.gets[1]}</p>
-            <div className="plats">
-              {g.logos.map(([file, name, named]) => named
-                ? <span className="pl" key={name}><img src={`/logos/${file}`} alt="" loading="lazy" />{name}</span>
-                : <img key={name} src={`/logos/${file}`} alt={name} loading="lazy" />)}
+            <div className="how">
+              <span className="tag">How it gets there</span>
+              <p><b>{g.gets[0]}</b> {g.gets[1]}</p>
+              <div className="plats">
+                {g.logos.map(([file, name, named]) => named
+                  ? <span className="pl" key={name}><img src={`/logos/${file}`} alt="" loading="lazy" />{name}</span>
+                  : <img key={name} src={`/logos/${file}`} alt={name} loading="lazy" />)}
+              </div>
             </div>
           </div>
           <div className="stage">

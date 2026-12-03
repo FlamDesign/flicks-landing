@@ -547,7 +547,7 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .ad:not(.is-still){cursor:pointer}
 .ad>.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ad::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(20 10 6 / .5) 0%,rgb(20 10 6 / 0) 24%,rgb(20 10 6 / 0) 44%,rgb(20 10 6 / .84) 100%)}
-.ad.sw-pills::after{background:linear-gradient(180deg,rgb(20 10 6 / .78) 0%,rgb(20 10 6 / .3) 30%,rgb(20 10 6 / 0) 46%,rgb(20 10 6 / 0) 66%,rgb(20 10 6 / .72) 100%)}
+.ad.sw-strip::after{background:linear-gradient(180deg,rgb(20 10 6 / .78) 0%,rgb(20 10 6 / .3) 30%,rgb(20 10 6 / 0) 46%,rgb(20 10 6 / 0) 66%,rgb(20 10 6 / .72) 100%)}
 .ad.wide::after{background:linear-gradient(90deg,rgb(20 10 6 / .8),rgb(20 10 6 / .25) 52%,rgb(20 10 6 / 0) 72%),linear-gradient(0deg,rgb(20 10 6 / .5),transparent 36%)}
 .ad-in{position:absolute;inset:0;z-index:2;display:grid;gap:2.8cqw 3cqw;padding:5cqw;pointer-events:none;align-items:end;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" ". ." "copy copy" "sw cta"}
 .ad-in button{pointer-events:auto}
@@ -573,12 +573,12 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .sw-rail .ad-sw{flex-direction:column;align-self:center;justify-self:end}
 .sw-rail .ad-cta{justify-self:start}
 /* pills: the version names */
-.sw-pills .ad-in{grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top cta" "copy copy" ". ." "sw sw"}
-.sw-pills .ad-top,.sw-pills .ad-cta{align-self:center}
-.sw-pills .ad-copy{align-self:start;margin-top:2cqw}
-.sw-pills .ad-sw{flex-wrap:wrap}
-.sw-pills .ad-sw button{line-height:1;height:clamp(26px,8.6cqw,40px);padding:0 clamp(9px,3.3cqw,16px);border-radius:999px;font-size:clamp(11px,3.2cqw,14px);font-weight:600;background:rgb(20 10 6 / .5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .3)}
-.sw-pills .ad-sw button.on{background:#fff;color:#1c120e;box-shadow:none}
+.sw-strip .ad-in{grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top cta" "copy copy" ". ." "sw sw"}
+.sw-strip .ad-top,.sw-strip .ad-cta{align-self:center}
+.sw-strip .ad-copy{align-self:start;margin-top:2cqw}
+.sw-strip .ad-sw{flex-wrap:wrap}
+.sw-strip .ad-sw button{line-height:1;height:clamp(26px,8.6cqw,40px);padding:0 clamp(9px,3.3cqw,16px);border-radius:999px;font-size:clamp(11px,3.2cqw,14px);font-weight:600;background:rgb(20 10 6 / .5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .3)}
+.sw-strip .ad-sw button.on{background:#fff;color:#1c120e;box-shadow:none}
 /* swatches: round thumbnails and the name of the one playing */
 .sw-swatches .ad-in{grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"top top" ". ." "copy copy" "sw sw" "cta cta"}
 .sw-swatches .ad-sw{gap:clamp(7px,2.4cqw,12px)}
@@ -736,3 +736,24 @@ font-family:'Golos Text',system-ui,sans-serif;overflow:clip}
 .lp .closing{margin-top:40px}
 .pdp-grid .ad-name{display:none}
 @media (max-width:760px){.stage .side,.cmp .side{min-height:660px}.lp .closing{margin-top:26px}}
+
+/* strip: thumbnails across the full width (no version names on a Flick) */
+.sw-strip .ad-sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-self:stretch;gap:clamp(4px,1.4cqw,7px);padding:clamp(4px,1.3cqw,6px);border-radius:clamp(10px,3.6cqw,17px);background:rgb(20 10 6 / .5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16)}
+.sw-strip .ad-sw button{height:auto;padding:0;line-height:0;aspect-ratio:4/3;border-radius:clamp(7px,2.4cqw,11px);overflow:hidden;opacity:.7;background:none;backdrop-filter:none;box-shadow:none}
+.sw-strip .ad-sw button.on{opacity:1;background:none;box-shadow:0 0 0 2px #fff}
+
+/* fold 3, v5: info on one side, one card holding Today and With Flicks */
+.cmp2{grid-template-rows:auto;grid-template-areas:"why stage"}
+.why .how{background:none;box-shadow:none;border-radius:0;padding:24px 0 0;border-top:1px solid var(--line);margin-top:auto}
+.why .big{margin-top:0}
+.stage{background:var(--card);border-radius:30px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.stage .cmp{gap:0}
+.stage .side{background:none;box-shadow:none;border-radius:0;padding:26px}
+.stage .side.new{background:linear-gradient(200deg,rgb(245 115 0 / .2) 0%,rgb(245 115 0 / .07) 45%,transparent 80%);box-shadow:inset 1px 0 0 var(--line)}
+@media (max-width:1000px){.cmp2{grid-template-areas:"why" "stage"}}
+@media (max-width:760px){
+.stage{border-radius:24px}
+.stage .toggle{margin:16px auto 0}
+.stage .side,.cmp .side{padding:16px;min-height:640px}
+.stage .side.new{box-shadow:none}
+}
